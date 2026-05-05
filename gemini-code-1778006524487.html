@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkluSign - Belajar Abjad Jari</title>
+    <style>
+        :root {
+            --primary-blue: #2d5afe;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --success-green: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 { color: var(--primary-blue); margin-bottom: 10px; }
+        p { color: var(--text-sub); margin-top: 0; }
+
+        .main-container {
+            width: 100%;
+            max-width: 850px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        /* Trik Responsive Iframe agar tidak Error 153 */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Rasio 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .quiz-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px dashed #e2e8f0;
+            text-align: center;
+        }
+
+        .btn-quiz {
+            display: inline-block;
+            background-color: var(--success-green);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-quiz:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>InkluSign - Jalur BISINDO</h2>
+        <p>Materi 1: Abjad Jari A-Z</p>
+    </header>
+
+    <div class="main-container">
+        <!-- Area Video -->
+        <div class="video-wrapper">
+            <!-- REVISI: Menggunakan referrerpolicy untuk mencegah Error 153 -->
+            <iframe 
+                src="https://www.youtube.com/embed/A5qcyQrDRPA?rel=0" 
+                title="Tutorial Abjad Jari" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Area Quiz (Sesuai Alur IUX) -->
+        <div class="quiz-section">
+            <h3>Sudah hafal gerakannya?</h3>
+            <p>Uji kemampuanmu dengan quiz singkat 5 soal.</p>
+            <a href="#" class="btn-quiz" onclick="alert('Membuka Quiz: Siapkan tanganmu!')">Mulai Quiz Sekarang</a>
+        </div>
+    </div>
+
+    <p class="footer-note">Tips: Tonton video berkali-kali sampai lancar sebelum mulai quiz.</p>
+
+</body>
+</html>
